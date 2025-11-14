@@ -10,4 +10,5 @@ dependencies = [
     "scipy",
     "dlib>=20.0.0",
     "typing-extensions>=4.5.0",
+    "duckdb>=1.4.1",
 ]

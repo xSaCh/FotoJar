@@ -15,3 +15,9 @@ arch*/
 idk/
 images/
 lgn/
+fn/
+target/
+
+*.jpg
+*.jpeg
+*.png

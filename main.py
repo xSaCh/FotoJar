@@ -142,7 +142,7 @@ def precompute_embeddings(image_dir="idk/", output_file="embeddings.pkl"):
 
 
 def search_person(
-    reference_img="reference.jpg", embeddings_file="embeddings.pkl", threshold=0.4
+    reference_img="reference.jpg", embeddings_file="embeddings.pkl", threshold=0.45
 ):
     """
     Search for images containing the person from the reference image.
@@ -172,7 +172,10 @@ def search_person(
     for img_path, emb_list in embeddings.items():
         print(f"Comparing with {img_path}...")
         # print([emb.keys() for emb in emb_list])
-        similarities = [1 - cosine(ref_emb, face["embedding"]) for face in emb_list]
+        # print("emb_list", emb_list)
+        similarities = [
+            1 - cosine(ref_emb, face["embedding"]) for face in emb_list["emds"]
+        ]
         max_sim = max(similarities) if similarities else 0
         if max_sim > threshold:
             matches.append((img_path, max_sim))
@@ -222,7 +225,7 @@ def show_faces(embeddings_file="embeddings.pkl"):
 
 
 PATH = "lgn/"
-EMBDS = "new_embeddings.pkl"
+EMBDS = "new_embeddings.pkl_750"
 
 
 def main():
